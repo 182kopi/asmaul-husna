@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Asmaul Husna - 5 Lingkaran</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#02041a;color:#fff;min-height:100dvh;display:flex;flex-direction:column;align-items:center;font-family:'Poppins',sans-serif;padding:0 0 18px;overflow-x:hidden;cursor:pointer}
+  #bintang{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+  .konten{position:relative;z-index:2;width:100%;display:flex;flex-direction:column;align-items:center;padding:10px 12px 0}
+  .judul{text-align:center}
+  .judul h1{font-family:'Amiri',serif;font-size:34px;line-height:1.2;color:#fff;text-shadow:0 0 25px rgba(255,255,255,.6)}
+  .judul p{font-family:'Amiri',serif;font-size:12px;opacity:.85;direction:rtl}
+
+  .wrap{position:relative;width:min(98vw,460px);aspect-ratio:1;margin:4px auto 0;flex-shrink:0}
+  /* LINGKARAN KUNING DIHILANGIN - SEMUA PUTIH TIPIS */
+  .ring{position:absolute;border-radius:50%;pointer-events:none;border:1px solid rgba(255,255,255,.18)}
+  .ring.r1{inset:0}
+  .ring.r2{inset:10%}
+  .ring.r3{inset:20%}
+  .ring.r4{inset:30%}
+  .ring.r5{inset:40%}
+  .ring.pusat{inset:48%;border:1px solid rgba(255,255,255,.08)}
+
+  .nama{position:absolute;left:50%;top:50%;font-family:'Amiri',serif;white-space:nowrap;line-height:1;color:#f2f2ff;z-index:2;pointer-events:none;text-shadow:0 0 6px rgba(0,0,0,.8)}
+  .nama.r1{font-size:11.5px}
+  .nama.r2{font-size:11px}
+  .nama.r3{font-size:10.5px}
+  .nama.r4{font-size:10px}
+  .nama.r5{font-size:9.5px}
+  .nama.aktif{color:#ffd700 !important;font-weight:700;text-shadow:0 0 18px #ffd700;z-index:4}
+  .nama.r1.aktif{font-size:15px}
+  .nama.r2.aktif{font-size:14.5px}
+  .nama.r3.aktif{font-size:14px}
+  .nama.r4.aktif{font-size:13px}
+  .nama.r5.aktif{font-size:12px}
+
+  /* JARUM DIPENDEKIN DIKIT */
+  .jarum-wrap{position:absolute;left:50%;top:50%;width:0;height:0;z-index:5;will-change:transform}
+  .jarum{position:absolute;left:0;top:0;height:0;transform:translateY(-50%);transition:width .6s ease}
+  .jarum .batang{position:absolute;left:-2px;top:-4px;height:8px;width:100%;background:linear-gradient(90deg,#fff8d6,#ffd700);border-radius:99px;box-shadow:0 0 18px #ffd700;clip-path:polygon(0 50%, 88% 0, 100% 50%, 88% 100%)}
+  .pusat-dot{position:absolute;left:50%;top:50%;width:26px;height:26px;background:radial-gradient(circle at 35% 35%, #fff 0%, #ffe97a 35%, #d4af37 70%, #8a6d00 100%);border:2px solid #fff;border-radius:50%;transform:translate(-50%,-50%);z-index:6;box-shadow:0 0 16px #ffd700}
+
+  .display{text-align:center;margin-top:10px;min-height:100px}
+  .display .arab{font-family:'Amiri',serif;font-size:62px;line-height:1.1;color:#ffe9a8;text-shadow:0 0 35px rgba(255,215,0,.8)}
+  .display .latin{font-size:14px;letter-spacing:3px}
+  .display .arti{font-size:12px;opacity:.7}
+  .nomor{font-size:11px;letter-spacing:3px;color:#ffd700;text-align:center}
+  .progress{width:min(92vw,400px);height:5px;background:#222a55;border-radius:99px;overflow:hidden;margin-top:10px}
+  .progress i{display:block;height:100%;background:#ffd700;width:0%;transition:width .3s}
+  .status{font-size:12px;opacity:.7;margin-top:10px;text-align:center}
+  a.kembali{color:#aaa;font-size:12px;margin-top:10px;text-decoration:none}
+</style>
+</head>
+<body>
+<canvas id="bintang"></canvas>
+<div class="konten">
+<div class="judul"><h1>أسماء الله الحسنى</h1><p>إنَّ لله تسعة وتسعين اسمًا، من أحصاها دخل الجنة</p></div>
+
+<div class="wrap">
+  <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div><div class="ring r4"></div><div class="ring r5"></div><div class="ring pusat"></div>
+  <div id="slotWrap" style="position:absolute;inset:0"></div>
+  <div class="jarum-wrap" id="jarumWrap"><div class="jarum" id="jarum"><div class="batang"></div></div></div>
+  <div class="pusat-dot"></div>
+</div>
+
+<div class="display">
+  <div class="nomor" id="nomor">1 / 99</div>
+  <div class="arab" id="arab">الرَّحْمَنُ</div>
+  <div class="latin" id="latin">AR-RAHMAN</div>
+  <div class="arti" id="arti">Yang Maha Pengasih</div>
+</div>
+
+<div class="progress"><i id="bar"></i></div>
+<div class="status" id="status">Ketuk layar sekali untuk mulai. Ketuk lagi untuk pause.</div>
+<a class="kembali" href="index.html">← Kembali ke Display Masjid</a>
+</div>
+<audio id="audio" preload="auto" playsinline></audio>
+
+<script>
+  const canvas = document.getElementById('bintang'); const ctx = canvas.getContext('2d');
+  let stars = [], shooting = null;
+  function resizeBintang(){ canvas.width = window.innerWidth; canvas.height = window.innerHeight; stars = []; for(let i=0;i<100;i++) stars.push({x:Math.random()*canvas.width, y:Math.random()*canvas.height, r:Math.random()*1.3+0.3, p:Math.random()*6, s:Math.random()*0.03+0.01}); }
+  function gambarBintang(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    const g = ctx.createLinearGradient(0,0,0,canvas.height); g.addColorStop(0,'#02041a'); g.addColorStop(0.5,'#070d2e'); g.addColorStop(1,'#02041a');
+    ctx.fillStyle = g; ctx.fillRect(0,0,canvas.width,canvas.height);
+    stars.forEach(function(s){ s.p += s.s; const a = 0.3 + Math.abs(Math.sin(s.p))*0.7; ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,Math.PI*2); ctx.fillStyle='rgba(255,255,255,'+a+')'; ctx.fill(); });
+    if(!shooting && Math.random()<0.003) shooting={x:Math.random()*canvas.width*0.7, y:Math.random()*canvas.height*0.3, vx:6, vy:2.5, life:1};
+    if(shooting){ shooting.x+=shooting.vx; shooting.y+=shooting.vy; shooting.life-=0.02; const gr=ctx.createLinearGradient(shooting.x,shooting.y,shooting.x-70,shooting.y-30); gr.addColorStop(0,'rgba(255,255,255,'+shooting.life+')'); gr.addColorStop(1,'rgba(255,255,255,0)'); ctx.strokeStyle=gr; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(shooting.x,shooting.y); ctx.lineTo(shooting.x-70,shooting.y-30); ctx.stroke(); if(shooting.life<=0) shooting=null; }
+    requestAnimationFrame(gambarBintang);
+  }
+  window.addEventListener('resize', resizeBintang); resizeBintang(); gambarBintang();
+
+  const data = [
+    ["الرَّحْمَنُ","Ar-Rahman","Yang Maha Pengasih"],["الرَّحِيمُ","Ar-Rahim","Yang Maha Penyayang"],["الْمَلِكُ","Al-Malik","Yang Maha Merajai"],["الْقُدُّوسُ","Al-Quddus","Yang Maha Suci"],["السَّلَامُ","As-Salam","Yang Maha Memberi Kesejahteraan"],["الْمُؤْمِنُ","Al-Mu'min","Yang Maha Memberi Keamanan"],["الْمُهَيْمِنُ","Al-Muhaimin","Yang Maha Mengawasi"],["الْعَزِيزُ","Al-Aziz","Yang Maha Perkasa"],["الْجَبَّارُ","Al-Jabbar","Yang Maha Memaksa"],["الْمُتَكَبِّرُ","Al-Mutakabbir","Yang Maha Megah"],
+    ["الْخَالِقُ","Al-Khaliq","Yang Maha Pencipta"],["الْبَارِئُ","Al-Bari","Yang Maha Melepaskan"],["الْمُصَوِّرُ","Al-Mushawwir","Yang Maha Membentuk Rupa"],["الْغَفَّارُ","Al-Ghaffar","Yang Maha Pengampun"],["الْقَهَّارُ","Al-Qahhar","Yang Maha Memaksa"],["الْوَهَّابُ","Al-Wahhab","Yang Maha Pemberi Karunia"],["الرَّزَّاقُ","Ar-Razzaq","Yang Maha Pemberi Rezeki"],["الْفَتَّاحُ","Al-Fattah","Yang Maha Pembuka Rahmat"],["الْعَلِيمُ","Al-Alim","Yang Maha Mengetahui"],["الْقَابِضُ","Al-Qabidh","Yang Maha Menyempitkan"],
+    ["الْبَاسِطُ","Al-Basith","Yang Maha Melapangkan"],["الْخَافِضُ","Al-Khafidh","Yang Maha Merendahkan"],["الرَّافِعُ","Ar-Rafi","Yang Maha Meninggikan"],["الْمُعِزُّ","Al-Mu'izz","Yang Maha Memuliakan"],["الْمُذِلُّ","Al-Mudzill","Yang Maha Menghinakan"],["السَّمِيعُ","As-Sami","Yang Maha Mendengar"],["الْبَصِيرُ","Al-Bashir","Yang Maha Melihat"],["الْحَكَمُ","Al-Hakam","Yang Maha Menetapkan"],["الْعَدْلُ","Al-Adl","Yang Maha Adil"],["اللَّطِيفُ","Al-Lathif","Yang Maha Lembut"],
+    ["الْخَبِيرُ","Al-Khabir","Yang Maha Mengetahui"],["الْحَلِيمُ","Al-Halim","Yang Maha Penyantun"],["الْعَظِيمُ","Al-Azhim","Yang Maha Agung"],["الْغَفُورُ","Al-Ghafur","Yang Maha Pengampun"],["الشَّكُورُ","Asy-Syakur","Yang Maha Pembalas Budi"],["الْعَلِيُّ","Al-Aliyy","Yang Maha Tinggi"],["الْكَبِيرُ","Al-Kabir","Yang Maha Besar"],["الْحَفِيظُ","Al-Hafizh","Yang Maha Memelihara"],["الْمُقِيتُ","Al-Muqit","Yang Maha Pemberi Kecukupan"],["الْحَسِيبُ","Al-Hasib","Yang Maha Membuat Perhitungan"],
+    ["الْجَلِيلُ","Al-Jalil","Yang Maha Mulia"],["الْكَرِيمُ","Al-Karim","Yang Maha Mulia"],["الرَّقِيبُ","Ar-Raqib","Yang Maha Mengawasi"],["الْمُجِيبُ","Al-Mujib","Yang Maha Mengabulkan"],["الْوَاسِعُ","Al-Wasi","Yang Maha Luas"],["الْحَكِيمُ","Al-Hakim","Yang Maha Bijaksana"],["الْوَدُودُ","Al-Wadud","Yang Maha Pencinta"],["الْمَجِيدُ","Al-Majid","Yang Maha Mulia"],["الْبَاعِثُ","Al-Ba'its","Yang Maha Membangkitkan"],["الشَّهِيدُ","Asy-Syahid","Yang Maha Menyaksikan"],
+    ["الْحَقُّ","Al-Haqq","Yang Maha Benar"],["الْوَكِيلُ","Al-Wakil","Yang Maha Memelihara"],["الْقَوِيُّ","Al-Qawiyy","Yang Maha Kuat"],["الْمَتِينُ","Al-Matin","Yang Maha Kokoh"],["الْوَلِيُّ","Al-Waliyy","Yang Maha Melindungi"],["الْحَمِيدُ","Al-Hamid","Yang Maha Terpuji"],["الْمُحْصِي","Al-Muhshi","Yang Maha Menghitung"],["الْمُبْدِئُ","Al-Mubdi","Yang Maha Memulai"],["الْمُعِيدُ","Al-Mu'id","Yang Maha Mengembalikan"],["الْمُحْيِي","Al-Muhyi","Yang Maha Menghidupkan"],
+    ["الْمُمِيتُ","Al-Mumit","Yang Maha Mematikan"],["الْحَيُّ","Al-Hayy","Yang Maha Hidup"],["الْقَيُّومُ","Al-Qayyum","Yang Maha Mandiri"],["الْوَاجِدُ","Al-Wajid","Yang Maha Penemu"],["الْمَاجِدُ","Al-Majid","Yang Maha Mulia"],["الْوَاحِدُ","Al-Wahid","Yang Maha Tunggal"],["الصَّمَدُ","Ash-Shamad","Yang Maha Dibutuhkan"],["الْقَادِرُ","Al-Qadir","Yang Maha Menentukan"],["الْمُقْتَدِرُ","Al-Muqtadir","Yang Maha Berkuasa"],["الْمُقَدِّمُ","Al-Muqaddim","Yang Maha Mendahulukan"],
+    ["الْمُؤَخِّرُ","Al-Mu'akhkhir","Yang Maha Mengakhirkan"],["الْأَوَّلُ","Al-Awwal","Yang Maha Awal"],["الْآخِرُ","Al-Akhir","Yang Maha Akhir"],["الظَّاهِرُ","Azh-Zhahir","Yang Maha Nyata"],["الْبَاطِنُ","Al-Bathin","Yang Maha Ghaib"],["الْوَالِي","Al-Wali","Yang Maha Memerintah"],["الْمُتَعَالِي","Al-Muta'ali","Yang Maha Tinggi"],["الْبَرُّ","Al-Barr","Yang Maha Penderma"],["التَّوَّابُ","At-Tawwab","Yang Maha Penerima Tobat"],["الْمُنْتَقِمُ","Al-Muntaqim","Yang Maha Pemberi Balasan"],
+    ["الْعَفُوُّ","Al-Afuww","Yang Maha Pemaaf"],["الرَّؤُوفُ","Ar-Ra'uf","Yang Maha Pengasuh"],["مَالِكُ الْمُلْكِ","Malikul Mulk","Yang Maha Penguasa Kerajaan"],["ذُو الْجَلَالِ وَالْإِكْرَامِ","Dzul Jalali Wal Ikram","Yang Maha Pemilik Kebesaran"],["الْمُقْسِطُ","Al-Muqsith","Yang Maha Pemberi Keadilan"],["الْجَامِعُ","Al-Jami","Yang Maha Mengumpulkan"],["الْغَنِيُّ","Al-Ghaniyy","Yang Maha Kaya"],["الْمُغْنِي","Al-Mughni","Yang Maha Pemberi Kekayaan"],["الْمَانِعُ","Al-Mani","Yang Maha Mencegah"],["الضَّارُّ","Adh-Dharr","Yang Maha Penimpa Kemudharatan"],
+    ["النَّافِعُ","An-Nafi","Yang Maha Memberi Manfaat"],["النُّورُ","An-Nur","Yang Maha Bercahaya"],["الْهَادِي","Al-Hadi","Yang Maha Pemberi Petunjuk"],["الْبَدِيعُ","Al-Badi","Yang Maha Pencipta"],["الْبَاقِي","Al-Baqi","Yang Maha Kekal"],["الْوَارِثُ","Al-Warits","Yang Maha Pewaris"],["الرَّشِيدُ","Ar-Rasyid","Yang Maha Pandai"],["الصَّبُورُ","Ash-Shabur","Yang Maha Sabar"]
+  ];
+
+  function infoRing(i){
+    if(i < 28) return {kelas:'r1', radius:48, start:0, count:28, panjangJarum:190};
+    if(i < 52) return {kelas:'r2', radius:39, start:28, count:24, panjangJarum:150};
+    if(i < 72) return {kelas:'r3', radius:30, start:52, count:20, panjangJarum:115};
+    if(i < 88) return {kelas:'r4', radius:21, start:72, count:16, panjangJarum:80};
+    return {kelas:'r5', radius:12, start:88, count:11, panjangJarum:45};
+  }
+  function sudutNama(i){ const r = infoRing(i); return -90 + ((i - r.start) / r.count) * 360; }
+
+  let current = 0, auto = false;
+  let sudutJarumSekarang = sudutNama(current), sudutJarumTarget = sudutNama(current), putaranPenuh = 0;
+  const audio = document.getElementById('audio');
+  const statusEl = document.getElementById('status');
+  const slotWrap = document.getElementById('slotWrap'), jarumWrap = document.getElementById('jarumWrap'), jarum = document.getElementById('jarum');
+
+  let audioList = [];
+  async function loadAudio(){ try{ const r = await fetch('https://api.aladhan.com/v1/asmaAlHusna'); const j = await r.json(); if(j && j.data) audioList = j.data.map(function(x){ return x.audio; }); }catch(e){} }
+  function getAudioUrl(i){ if(audioList[i]) return audioList[i]; return 'https://cdn.aladhan.com/audio/asmaAlHusna/a' + String(i+1).padStart(3,'0') + '.mp3'; }
+
+  function gambarLingkaran(){
+    slotWrap.innerHTML = '';
+    data.forEach(function(item, i){
+      if(!item) return;
+      const r = infoRing(i); const deg = sudutNama(i); const rad = deg * Math.PI / 180;
+      const x = 50 + Math.cos(rad) * r.radius; const y = 50 + Math.sin(rad) * r.radius;
+      const el = document.createElement('div');
+      el.className = 'nama ' + r.kelas + (i===current ? ' aktif' : '');
+      el.textContent = item[0];
+      el.style.left = x + '%'; el.style.top = y + '%';
+      el.style.transform = 'translate(-50%,-50%) rotate(' + (deg + 90) + 'deg)';
+      slotWrap.appendChild(el);
+    });
+  }
+  function updateJarumTarget(){
+    const deg = sudutNama(current); const r = infoRing(current);
+    let target = deg + putaranPenuh * 360; while(target < sudutJarumTarget) target += 360;
+    sudutJarumTarget = target; jarum.style.width = r.panjangJarum + 'px';
+  }
+  function animasiJarum(){
+    const s = sudutJarumTarget - sudutJarumSekarang; sudutJarumSekarang += s * 0.08;
+    if(Math.abs(s) < 0.05) sudutJarumSekarang = sudutJarumTarget;
+    jarumWrap.style.transform = 'rotate(' + sudutJarumSekarang + 'deg)';
+    requestAnimationFrame(animasiJarum);
+  }
+  animasiJarum();
+
+  function tampilkan(){
+    const item = data[current]; if(!item) return;
+    document.getElementById('nomor').textContent = (current+1) + ' / ' + data.length;
+    document.getElementById('arab').textContent = item[0];
+    document.getElementById('latin').textContent = item[1].toUpperCase();
+    document.getElementById('arti').textContent = item[2];
+    document.getElementById('bar').style.width = ((current+1)/data.length*100) + '%';
+    gambarLingkaran(); updateJarumTarget();
+  }
+  function putarSuara(){
+    const item = data[current]; if(!item) return;
+    statusEl.textContent = 'Memutar: ' + (current+1) + '. ' + item[1];
+    try{ audio.pause(); }catch(e){} audio.src = getAudioUrl(current); audio.currentTime = 0;
+    const p = audio.play(); if(p && p.catch) p.catch(function(){ statusEl.textContent = 'Ketuk layar sekali lagi untuk buka kunci suara.'; });
+  }
+  function ganti(n, denganSuara){
+    const lama = current; current = (current + n + data.length) % data.length;
+    if(n > 0 && current < lama) putaranPenuh++; if(n < 0 && current > lama) putaranPenuh--;
+    tampilkan(); if(denganSuara) putarSuara();
+  }
+  // GANTI TOMBOL: KETUK LAYAR = PLAY / PAUSE
+  function togglePlay(){
+    auto = !auto;
+    if(auto){ audio.volume = 1; putarSuara(); statusEl.textContent = 'Jalan... ketuk layar untuk pause'; }
+    else{ try{ audio.pause(); }catch(e){} statusEl.textContent = 'Pause. Ketuk layar untuk lanjut.'; }
+  }
+  document.body.addEventListener('click', function(e){
+    if(e.target.closest('a')) return; // link Kembali tetap jalan
+    togglePlay();
+  });
+  audio.addEventListener('ended', function(){ if(auto) setTimeout(function(){ if(auto) ganti(1,true); },400); });
+  audio.addEventListener('error', function(){ if(auto) setTimeout(function(){ if(auto) ganti(1,true); },800); });
+  loadAudio(); tampilkan();
+</script>
+</body>
+</html>
