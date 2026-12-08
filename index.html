@@ -21,7 +21,7 @@
   .ring.r2{inset:10%}
   .ring.r3{inset:20%}
   .ring.r4{inset:30%}
-  .ring.r5{inset:40%}
+  .ring.r5{inset:50%}
   .ring.pusat{inset:48%;border:1px solid rgba(255,255,255,.08)}
 
   .nama{position:absolute;left:50%;top:50%;font-family:'Amiri',serif;white-space:nowrap;line-height:1;color:#f2f2ff;z-index:2;pointer-events:none;text-shadow:0 0 6px rgba(0,0,0,.8)}
@@ -30,7 +30,7 @@
   .nama.r3{font-size:10.5px}
   .nama.r4{font-size:10px}
   .nama.r5{font-size:9.5px}
-  .nama.aktif{color:#ffd700 !important;font-weight:700;text-shadow:0 0 18px #ffd700;z-index:4}
+  .nama.aktif{color:#ffe9a8 !important;font-weight:700;text-shadow:0 0 18px #ffe9a8;z-index:4}
   .nama.r1.aktif{font-size:15px}
   .nama.r2.aktif{font-size:14.5px}
   .nama.r3.aktif{font-size:14px}
@@ -40,16 +40,16 @@
   /* JARUM DIPENDEKIN DIKIT */
   .jarum-wrap{position:absolute;left:50%;top:50%;width:0;height:0;z-index:5;will-change:transform}
   .jarum{position:absolute;left:0;top:0;height:0;transform:translateY(-50%);transition:width .6s ease}
-  .jarum .batang{position:absolute;left:-2px;top:-4px;height:8px;width:100%;background:linear-gradient(90deg,#fff8d6,#ffd700);border-radius:99px;box-shadow:0 0 18px #ffd700;clip-path:polygon(0 50%, 88% 0, 100% 50%, 88% 100%)}
+  .jarum .batang{position:absolute;left:-2px;top:-4px;height:8px;width:100%;background:linear-gradient(90deg,#ffd700,#ffe9a8);border-radius:99px;box-shadow:0 0 18px #ffd700;clip-path:polygon(0 50%, 88% 0, 100% 50%, 88% 100%)}
   .pusat-dot{position:absolute;left:50%;top:50%;width:26px;height:26px;background:radial-gradient(circle at 35% 35%, #fff 0%, #ffe97a 35%, #d4af37 70%, #8a6d00 100%);border:2px solid #fff;border-radius:50%;transform:translate(-50%,-50%);z-index:6;box-shadow:0 0 16px #ffd700}
 
   .display{text-align:center;margin-top:10px;min-height:100px}
-  .display .arab{font-family:'Amiri',serif;font-size:62px;line-height:1.1;color:#ffe9a8;text-shadow:0 0 35px rgba(255,215,0,.8)}
+  .display1 .arab{font-family:'Amiri',serif;font-size:52px;line-height:1.1;color:#ffe9a8;text-shadow:0 0 35px rgba(255,215,0,.8)}
   .display .latin{font-size:14px;letter-spacing:3px}
   .display .arti{font-size:12px;opacity:.7}
-  .nomor{font-size:11px;letter-spacing:3px;color:#ffd700;text-align:center}
-  .progress{width:min(92vw,400px);height:5px;background:#222a55;border-radius:99px;overflow:hidden;margin-top:10px}
-  .progress i{display:block;height:100%;background:#ffd700;width:0%;transition:width .3s}
+  .nomor{font-size:11px;letter-spacing:3px;color:#ffe9a8;text-align:center}
+  .progress{width:min(92vw,400px);height:5px;background:#dadada;border-radius:99px;overflow:hidden;margin-top:10px}
+  .progress i{display:block;height:100%;background:#aaa;width:0%;transition:width .3s}
   .status{font-size:12px;opacity:.7;margin-top:10px;text-align:center}
   a.kembali{color:#aaa;font-size:12px;margin-top:10px;text-decoration:none}
 </style>
@@ -67,15 +67,17 @@
 </div>
 
 <div class="display">
-  <div class="nomor" id="nomor">1 / 99</div>
+ <div class="progress"><i id="bar"></i></div>
+ <div class="status" id="status">Ketuk layar sekali untuk mulai. Ketuk lagi untuk pause.</div>
+ </div>
+ <div class="display1">
   <div class="arab" id="arab">الرَّحْمَنُ</div>
-  <div class="latin" id="latin">AR-RAHMAN</div>
+  </div>
+    <div class="latin" id="latin">AR-RAHMAN</div>
   <div class="arti" id="arti">Yang Maha Pengasih</div>
-</div>
+   <div class="nomor" id="nomor">1 / 99</div>
+ <div class="progres"><i id="ba"></i></div>
 
-<div class="progress"><i id="bar"></i></div>
-<div class="status" id="status">Ketuk layar sekali untuk mulai. Ketuk lagi untuk pause.</div>
-<a class="kembali" href="index.html">← Kembali ke Display Masjid</a>
 </div>
 <audio id="audio" preload="auto" playsinline></audio>
 
@@ -101,7 +103,7 @@
     ["الْخَبِيرُ","Al-Khabir","Yang Maha Mengetahui"],["الْحَلِيمُ","Al-Halim","Yang Maha Penyantun"],["الْعَظِيمُ","Al-Azhim","Yang Maha Agung"],["الْغَفُورُ","Al-Ghafur","Yang Maha Pengampun"],["الشَّكُورُ","Asy-Syakur","Yang Maha Pembalas Budi"],["الْعَلِيُّ","Al-Aliyy","Yang Maha Tinggi"],["الْكَبِيرُ","Al-Kabir","Yang Maha Besar"],["الْحَفِيظُ","Al-Hafizh","Yang Maha Memelihara"],["الْمُقِيتُ","Al-Muqit","Yang Maha Pemberi Kecukupan"],["الْحَسِيبُ","Al-Hasib","Yang Maha Membuat Perhitungan"],
     ["الْجَلِيلُ","Al-Jalil","Yang Maha Mulia"],["الْكَرِيمُ","Al-Karim","Yang Maha Mulia"],["الرَّقِيبُ","Ar-Raqib","Yang Maha Mengawasi"],["الْمُجِيبُ","Al-Mujib","Yang Maha Mengabulkan"],["الْوَاسِعُ","Al-Wasi","Yang Maha Luas"],["الْحَكِيمُ","Al-Hakim","Yang Maha Bijaksana"],["الْوَدُودُ","Al-Wadud","Yang Maha Pencinta"],["الْمَجِيدُ","Al-Majid","Yang Maha Mulia"],["الْبَاعِثُ","Al-Ba'its","Yang Maha Membangkitkan"],["الشَّهِيدُ","Asy-Syahid","Yang Maha Menyaksikan"],
     ["الْحَقُّ","Al-Haqq","Yang Maha Benar"],["الْوَكِيلُ","Al-Wakil","Yang Maha Memelihara"],["الْقَوِيُّ","Al-Qawiyy","Yang Maha Kuat"],["الْمَتِينُ","Al-Matin","Yang Maha Kokoh"],["الْوَلِيُّ","Al-Waliyy","Yang Maha Melindungi"],["الْحَمِيدُ","Al-Hamid","Yang Maha Terpuji"],["الْمُحْصِي","Al-Muhshi","Yang Maha Menghitung"],["الْمُبْدِئُ","Al-Mubdi","Yang Maha Memulai"],["الْمُعِيدُ","Al-Mu'id","Yang Maha Mengembalikan"],["الْمُحْيِي","Al-Muhyi","Yang Maha Menghidupkan"],
-    ["الْمُمِيتُ","Al-Mumit","Yang Maha Mematikan"],["الْحَيُّ","Al-Hayy","Yang Maha Hidup"],["الْقَيُّومُ","Al-Qayyum","Yang Maha Mandiri"],["الْوَاجِدُ","Al-Wajid","Yang Maha Penemu"],["الْمَاجِدُ","Al-Majid","Yang Maha Mulia"],["الْوَاحِدُ","Al-Wahid","Yang Maha Tunggal"],["الصَّمَدُ","Ash-Shamad","Yang Maha Dibutuhkan"],["الْقَادِرُ","Al-Qadir","Yang Maha Menentukan"],["الْمُقْتَدِرُ","Al-Muqtadir","Yang Maha Berkuasa"],["الْمُقَدِّمُ","Al-Muqaddim","Yang Maha Mendahulukan"],
+    ["الْمُمِيتُ","Al-Mumit","Yang Maha Mematikan"],["الْحَيُّ","Al-Hayy","Yang Maha Hidup"],["الْقَيُّومُ","Al-Qayyum","Yang Maha Mandiri"],["الْوَاجِدُ","Al-Wajid","Yang Maha Penemu"],["الْمَاجِدُ","Al-Majid","Yang Maha Mulia"],["الْوَاحِدُ","Al-Wahid","Yang Maha Tunggal"],["الْأَحَدُ","Al-Ahad","Yang Maha Esa"],["الصَّمَدُ","Ash-Shamad","Yang Maha Dibutuhkan"],["الْقَادِرُ","Al-Qadir","Yang Maha Menentukan"],["الْمُقْتَدِرُ","Al-Muqtadir","Yang Maha Berkuasa"],["الْمُقَدِّمُ","Al-Muqaddim","Yang Maha Mendahulukan"],
     ["الْمُؤَخِّرُ","Al-Mu'akhkhir","Yang Maha Mengakhirkan"],["الْأَوَّلُ","Al-Awwal","Yang Maha Awal"],["الْآخِرُ","Al-Akhir","Yang Maha Akhir"],["الظَّاهِرُ","Azh-Zhahir","Yang Maha Nyata"],["الْبَاطِنُ","Al-Bathin","Yang Maha Ghaib"],["الْوَالِي","Al-Wali","Yang Maha Memerintah"],["الْمُتَعَالِي","Al-Muta'ali","Yang Maha Tinggi"],["الْبَرُّ","Al-Barr","Yang Maha Penderma"],["التَّوَّابُ","At-Tawwab","Yang Maha Penerima Tobat"],["الْمُنْتَقِمُ","Al-Muntaqim","Yang Maha Pemberi Balasan"],
     ["الْعَفُوُّ","Al-Afuww","Yang Maha Pemaaf"],["الرَّؤُوفُ","Ar-Ra'uf","Yang Maha Pengasuh"],["مَالِكُ الْمُلْكِ","Malikul Mulk","Yang Maha Penguasa Kerajaan"],["ذُو الْجَلَالِ وَالْإِكْرَامِ","Dzul Jalali Wal Ikram","Yang Maha Pemilik Kebesaran"],["الْمُقْسِطُ","Al-Muqsith","Yang Maha Pemberi Keadilan"],["الْجَامِعُ","Al-Jami","Yang Maha Mengumpulkan"],["الْغَنِيُّ","Al-Ghaniyy","Yang Maha Kaya"],["الْمُغْنِي","Al-Mughni","Yang Maha Pemberi Kekayaan"],["الْمَانِعُ","Al-Mani","Yang Maha Mencegah"],["الضَّارُّ","Adh-Dharr","Yang Maha Penimpa Kemudharatan"],
     ["النَّافِعُ","An-Nafi","Yang Maha Memberi Manfaat"],["النُّورُ","An-Nur","Yang Maha Bercahaya"],["الْهَادِي","Al-Hadi","Yang Maha Pemberi Petunjuk"],["الْبَدِيعُ","Al-Badi","Yang Maha Pencipta"],["الْبَاقِي","Al-Baqi","Yang Maha Kekal"],["الْوَارِثُ","Al-Warits","Yang Maha Pewaris"],["الرَّشِيدُ","Ar-Rasyid","Yang Maha Pandai"],["الصَّبُورُ","Ash-Shabur","Yang Maha Sabar"]
